@@ -5,26 +5,17 @@ import matplotlib.pyplot as plt
 from sklearn.preprocessing import StandardScaler
 # pour question 1.2
 from sklearn.model_selection import train_test_split
-<<<<<<< HEAD
-# pour question 3.2
-from sklearn.cluster import KMeans
-=======
 # pour question 2.3
 from sklearn.cluster import KMeans
 # pour question 3.1
 from sklearn.metrics import silhouette_score, davies_bouldin_score
 
->>>>>>> 8578d16dd7a1cf561eb2ae382713ebe09bb04159
 
 
 
 ############################ PARTIE 1:  Data Exploration #############################
 ##### 1
-<<<<<<< HEAD
-df = pd.read_csv(r"D:\PROJET_IA\heart.csv")
-=======
 df = pd.read_csv("heart.csv")
->>>>>>> 8578d16dd7a1cf561eb2ae382713ebe09bb04159
 print("Dataset chargé avec succès !")
 ## Dataset chargé avec succès !
 ##### 2
@@ -69,11 +60,7 @@ print(df.dtypes)
 
 ##### 3
 df = df.drop(columns=["target"])
-<<<<<<< HEAD
-print("\n --- colonne target suprimee ---")
-=======
 print("\n --- colonne target suprimee ")
->>>>>>> 8578d16dd7a1cf561eb2ae382713ebe09bb04159
 #  --- colonne target suprimee ---
 #### 4
 print("\n ---Statistiques de base --- ")
@@ -115,11 +102,7 @@ plt.show()
 
 
 ##### 6
-<<<<<<< HEAD
-print("\n --- Valeurs manquantes ---")
-=======
 print("\n--- Valeurs manquantes ---")
->>>>>>> 8578d16dd7a1cf561eb2ae382713ebe09bb04159
 print(df.isnull().sum())
 
 # --- Valeurs manquantes ---
@@ -139,18 +122,11 @@ print(df.isnull().sum())
 #dtype: int64
 #supprimer les lignes avec valeurs manquantes 
 df = df.dropna()
-<<<<<<< HEAD
-print("Valeurs manquantes supprimees.")
-#Valeurs manquantes supprimees.
-
-# 7 : 
-=======
 print("\n--- Valeurs manquantes supprimees ")
 #Valeurs manquantes supprimees.
 
 # 7 : 
 print("\n")
->>>>>>> 8578d16dd7a1cf561eb2ae382713ebe09bb04159
 print(df.columns)
 #Index(['age', 'sex', 'cp', 'trestbps', 'chol', 'fbs', 'restecg', 'thalach',
 #       'exang', 'oldpeak', 'slope', 'ca', 'thal'],
@@ -158,15 +134,6 @@ print(df.columns)
 
 if "id" in df.columns:
     df = df.drop(columns=["id"])
-<<<<<<< HEAD
-    print("Colonne ID supprimée.")
-
-# 8 : 
-print(f"\n Nombre de doublons : {df.duplicated().sum()}")
-# Nombre de doublons : 723
-df = df.drop_duplicates()
-print("Doublons supprimes.")
-=======
     print("\n--- Colonne ID supprimée ")
 
 # 8 : 
@@ -174,7 +141,6 @@ print(f"\n--- Nombre de doublons : {df.duplicated().sum()}")
 # Nombre de doublons : 723
 df = df.drop_duplicates()
 print("\n--- Doublons supprimes ")
->>>>>>> 8578d16dd7a1cf561eb2ae382713ebe09bb04159
 # Doublons supprimes.
 
 # 9: Encode categorical variables 
@@ -182,11 +148,7 @@ categorical_cols = ["sex", "cp", "fbs", "restecg", "exang", "slope", "thal"]
 
 df = pd.get_dummies(df, columns=categorical_cols, drop_first=True)
 
-<<<<<<< HEAD
-print("Encodage One-Hot terminé.")
-=======
 print("\n--- Encodage One-Hot terminé ")
->>>>>>> 8578d16dd7a1cf561eb2ae382713ebe09bb04159
 #Encodage One-Hot terminé.
 
 # 10:
@@ -200,11 +162,7 @@ print(X.columns.tolist())
 # 11: Normalize or standardize numerical features 
 scaler = StandardScaler()
 X_scaled = scaler.fit_transform(X)
-<<<<<<< HEAD
-print("Données standardisées.")
-=======
 print("\n--- Données standardisées ")
->>>>>>> 8578d16dd7a1cf561eb2ae382713ebe09bb04159
 #Données standardisées.
 
 ########################## partie 2: Model Training ######################
@@ -212,13 +170,8 @@ print("\n--- Données standardisées ")
 # X_scaled = données standardisées prêtes pour K-Means
 X_train, X_test = train_test_split(X_scaled, test_size=0.2, random_state=42)
 
-<<<<<<< HEAD
-print(f"Taille du training set : {X_train.shape}")
-print(f"Taille du test set     : {X_test.shape}")
-=======
 print(f"\n--- Taille du training set : {X_train.shape}")
 print(f"--- Taille du test set : {X_test.shape}")
->>>>>>> 8578d16dd7a1cf561eb2ae382713ebe09bb04159
 #Taille du training set : (241, 19)
 #Taille du test set     : (61, 19)
 
@@ -243,13 +196,6 @@ plt.show()
 
 #3 : 
 k_optimal = 3
-<<<<<<< HEAD
-Kmeans = KMeans(n_clusters=k , random_state=42)
-Kmeans.fit(X_train)
-print(f" Modèle K-Means entraîné avec k={k_optimal}")
-
-
-=======
 Kmeans = KMeans(n_clusters=k_optimal , random_state=42)
 Kmeans.fit(X_train)
 print(f"\n--- Modèle K-Means entraîné avec k={k_optimal} ")
@@ -329,5 +275,3 @@ plt.xlabel("Age (standardisé)")
 plt.ylabel("Cholesterol (standardisé)")
 plt.title("Visualisation des clusters K-Means (Age vs Cholesterol)")
 plt.show()
->>>>>>> 8578d16dd7a1cf561eb2ae382713ebe09bb04159
-
