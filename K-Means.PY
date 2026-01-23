@@ -5,14 +5,26 @@ import matplotlib.pyplot as plt
 from sklearn.preprocessing import StandardScaler
 # pour question 1.2
 from sklearn.model_selection import train_test_split
+<<<<<<< HEAD
 # pour question 3.2
 from sklearn.cluster import KMeans
+=======
+# pour question 2.3
+from sklearn.cluster import KMeans
+# pour question 3.1
+from sklearn.metrics import silhouette_score, davies_bouldin_score
+
+>>>>>>> 8578d16dd7a1cf561eb2ae382713ebe09bb04159
 
 
 
 ############################ PARTIE 1:  Data Exploration #############################
 ##### 1
+<<<<<<< HEAD
 df = pd.read_csv(r"D:\PROJET_IA\heart.csv")
+=======
+df = pd.read_csv("heart.csv")
+>>>>>>> 8578d16dd7a1cf561eb2ae382713ebe09bb04159
 print("Dataset chargé avec succès !")
 ## Dataset chargé avec succès !
 ##### 2
@@ -57,7 +69,11 @@ print(df.dtypes)
 
 ##### 3
 df = df.drop(columns=["target"])
+<<<<<<< HEAD
 print("\n --- colonne target suprimee ---")
+=======
+print("\n --- colonne target suprimee ")
+>>>>>>> 8578d16dd7a1cf561eb2ae382713ebe09bb04159
 #  --- colonne target suprimee ---
 #### 4
 print("\n ---Statistiques de base --- ")
@@ -99,7 +115,11 @@ plt.show()
 
 
 ##### 6
+<<<<<<< HEAD
 print("\n --- Valeurs manquantes ---")
+=======
+print("\n--- Valeurs manquantes ---")
+>>>>>>> 8578d16dd7a1cf561eb2ae382713ebe09bb04159
 print(df.isnull().sum())
 
 # --- Valeurs manquantes ---
@@ -119,10 +139,18 @@ print(df.isnull().sum())
 #dtype: int64
 #supprimer les lignes avec valeurs manquantes 
 df = df.dropna()
+<<<<<<< HEAD
 print("Valeurs manquantes supprimees.")
 #Valeurs manquantes supprimees.
 
 # 7 : 
+=======
+print("\n--- Valeurs manquantes supprimees ")
+#Valeurs manquantes supprimees.
+
+# 7 : 
+print("\n")
+>>>>>>> 8578d16dd7a1cf561eb2ae382713ebe09bb04159
 print(df.columns)
 #Index(['age', 'sex', 'cp', 'trestbps', 'chol', 'fbs', 'restecg', 'thalach',
 #       'exang', 'oldpeak', 'slope', 'ca', 'thal'],
@@ -130,6 +158,7 @@ print(df.columns)
 
 if "id" in df.columns:
     df = df.drop(columns=["id"])
+<<<<<<< HEAD
     print("Colonne ID supprimée.")
 
 # 8 : 
@@ -137,6 +166,15 @@ print(f"\n Nombre de doublons : {df.duplicated().sum()}")
 # Nombre de doublons : 723
 df = df.drop_duplicates()
 print("Doublons supprimes.")
+=======
+    print("\n--- Colonne ID supprimée ")
+
+# 8 : 
+print(f"\n--- Nombre de doublons : {df.duplicated().sum()}")
+# Nombre de doublons : 723
+df = df.drop_duplicates()
+print("\n--- Doublons supprimes ")
+>>>>>>> 8578d16dd7a1cf561eb2ae382713ebe09bb04159
 # Doublons supprimes.
 
 # 9: Encode categorical variables 
@@ -144,7 +182,11 @@ categorical_cols = ["sex", "cp", "fbs", "restecg", "exang", "slope", "thal"]
 
 df = pd.get_dummies(df, columns=categorical_cols, drop_first=True)
 
+<<<<<<< HEAD
 print("Encodage One-Hot terminé.")
+=======
+print("\n--- Encodage One-Hot terminé ")
+>>>>>>> 8578d16dd7a1cf561eb2ae382713ebe09bb04159
 #Encodage One-Hot terminé.
 
 # 10:
@@ -158,7 +200,11 @@ print(X.columns.tolist())
 # 11: Normalize or standardize numerical features 
 scaler = StandardScaler()
 X_scaled = scaler.fit_transform(X)
+<<<<<<< HEAD
 print("Données standardisées.")
+=======
+print("\n--- Données standardisées ")
+>>>>>>> 8578d16dd7a1cf561eb2ae382713ebe09bb04159
 #Données standardisées.
 
 ########################## partie 2: Model Training ######################
@@ -166,8 +212,13 @@ print("Données standardisées.")
 # X_scaled = données standardisées prêtes pour K-Means
 X_train, X_test = train_test_split(X_scaled, test_size=0.2, random_state=42)
 
+<<<<<<< HEAD
 print(f"Taille du training set : {X_train.shape}")
 print(f"Taille du test set     : {X_test.shape}")
+=======
+print(f"\n--- Taille du training set : {X_train.shape}")
+print(f"--- Taille du test set : {X_test.shape}")
+>>>>>>> 8578d16dd7a1cf561eb2ae382713ebe09bb04159
 #Taille du training set : (241, 19)
 #Taille du test set     : (61, 19)
 
@@ -192,9 +243,91 @@ plt.show()
 
 #3 : 
 k_optimal = 3
+<<<<<<< HEAD
 Kmeans = KMeans(n_clusters=k , random_state=42)
 Kmeans.fit(X_train)
 print(f" Modèle K-Means entraîné avec k={k_optimal}")
 
 
+=======
+Kmeans = KMeans(n_clusters=k_optimal , random_state=42)
+Kmeans.fit(X_train)
+print(f"\n--- Modèle K-Means entraîné avec k={k_optimal} ")
+
+#4 : Obtenir les labels des clusters pour train et test
+train_labels = Kmeans.predict(X_train)
+test_labels = Kmeans.predict(X_test)
+
+print("\n--- Labels des clusters (train) :", train_labels[:10])
+print("\n--- Labels des clusters (test) :", test_labels[:10])
+
+#5 : Affichage des centres des clusters
+cluster_centers = Kmeans.cluster_centers_
+
+print("\n--- Centres des clusters ---")
+print(cluster_centers)
+
+#1 : Évaluation du clustering
+
+# Inertia
+inertia = Kmeans.inertia_
+
+# Silhouette Score
+silhouette = silhouette_score(X_train, train_labels)
+
+# Davies–Bouldin Index
+db_index = davies_bouldin_score(X_train, train_labels)
+
+print("\n--- Métriques d'évaluation ---")
+print(f"Inertia              : {inertia:.2f}")
+print(f"Silhouette Score     : {silhouette:.3f}")
+print(f"Davies-Bouldin Index : {db_index:.3f}")
+
+#2 : Comparaison des métriques pour différents k
+k_values = range(2, 7)
+
+inertia_list = []
+silhouette_list = []
+db_list = []
+
+for k in k_values:
+    kmeans_temp = KMeans(n_clusters=k, random_state=42)
+    labels_temp = kmeans_temp.fit_predict(X_train)
+
+    inertia_list.append(kmeans_temp.inertia_)
+    silhouette_list.append(silhouette_score(X_train, labels_temp))
+    db_list.append(davies_bouldin_score(X_train, labels_temp))
+
+
+for i, k in enumerate(k_values):
+    print(f"k={k} | Inertia={inertia_list[i]:.2f} | "
+          f"Silhouette={silhouette_list[i]:.3f} | "
+          f"Davies-Bouldin={db_list[i]:.3f}")
+
+
+# 5 :
+# Visualisation des résultats du clustering
+
+plt.figure(figsize=(8, 6))
+
+# Points de données colorés selon le cluster
+plt.scatter(
+    X_train[:, 0],      # Age (standardisé)
+    X_train[:, 2],      # Cholesterol (standardisé)
+    c=train_labels
+)
+
+# Centres des clusters
+plt.scatter(
+    cluster_centers[:, 0],
+    cluster_centers[:, 2],
+    marker='X',
+    s=200
+)
+
+plt.xlabel("Age (standardisé)")
+plt.ylabel("Cholesterol (standardisé)")
+plt.title("Visualisation des clusters K-Means (Age vs Cholesterol)")
+plt.show()
+>>>>>>> 8578d16dd7a1cf561eb2ae382713ebe09bb04159
 
